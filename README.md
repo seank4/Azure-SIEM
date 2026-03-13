@@ -2,7 +2,7 @@
 
 ## Objective
 
-This project aimed to set up a cybersecurity monitoring and analysis environment on Azure. The goal is to create a virtual machine that acts as a honeypot, collect logs, and utilize Sentinel and Log Analytics to centralize and query security event data. Additionally, the project integrates geographic location data for log enrichment and builds an attack map for visualization.
+This project aimed to set up a cybersecurity monitoring and analysis environment on Azure. The goal is to create a virtual machine that acts as a honeypot, collect logs, and utilizes Sentinel and Log Analytics to centralize and query security event data. Additionally, the project integrates geographic location data for log enrichment and builds an attack map for visualization.
 ### Skills Learned
 
 
