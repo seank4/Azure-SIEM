@@ -1,66 +1,113 @@
-# Azure SIEM
+# Azure SIEM & Threat Detection Lab 🔐☁️
 
-## Objective
+A hands-on Azure-based cybersecurity monitoring environment built with honeypot VMs, Microsoft Sentinel, and Log Analytics to centralize, analyze, and visualize real-world security events using KQL and geographic attack mapping.
 
-This project aimed to set up a cybersecurity monitoring and analysis environment on Azure. The goal is to create a virtual machine that acts as a honeypot, collect logs, and utilizes Sentinel and Log Analytics to centralize and query security event data. Additionally, the project integrates geographic location data for log enrichment and builds an attack map for visualization.
-### Skills Learned
+---
 
+## 📋 Objective
 
-- Advanced understanding of SIEM concepts and practical application.
-- Proficiency in analyzing and interpreting network logs.
-- Experience with Kusto Query Language (KQL)
-- Enhanced knowledge of network protocols and security vulnerabilities.
-- Development of critical thinking and problem-solving skills in cybersecurity.
+Set up a cybersecurity monitoring and analysis environment on Azure by deploying a honeypot virtual machine to attract real attack traffic, collecting and centralizing logs through Log Analytics and Microsoft Sentinel, and enriching security event data with geographic location information to build an interactive attack map.
 
-### Tools Used
+---
 
-- Azure for setting up resource group, virtual network, and virtual machine. 
-- Security Information and Event Management system (Sentinel) for log ingestion and analysis.
-- KQL for mapping IP addresses to geographical data.
+## 🗺️ Attack Map Result
 
-### Result
+<img width="1372" height="643" alt="Attack Map" src="https://github.com/user-attachments/assets/7d70693f-732d-464f-9e41-ea09efe2c262" />
 
 
-![Attack Map](https://github.com/user-attachments/assets/7c4f2145-bdc5-43e6-a89e-424966996b88)
+---
+
+## 🛠️ Tools & Technologies
+
+| Tool | Usage |
+|---|---|
+| Microsoft Azure | Resource group, virtual network, and VM setup |
+| Microsoft Sentinel | SIEM log ingestion, analysis, and workbook visualization |
+| Log Analytics Workspace | Centralized log aggregation and querying |
+| KQL (Kusto Query Language) | Security log queries and IP geolocation correlation |
+| Azure Workbooks | Attack map visualization using JSON configuration |
+| Windows Security Events AMA | Log forwarding connector |
+
+---
+
+## 💡 Skills Demonstrated
+
+- Advanced understanding of SIEM concepts and practical application
+- Proficiency in analyzing and interpreting network logs
+- Experience writing KQL queries for threat detection and log enrichment
+- Enhanced knowledge of network protocols and security vulnerabilities
+- Geographic data enrichment and attack visualization
+- Critical thinking and problem-solving in a live threat environment
+
+---
+
+## 🔧 Project Walkthrough
+
+### Part 1 — Honeypot Setup (Azure Virtual Machine)
+
+**Created a Windows 10 Virtual Machine**
+- Used the Azure portal to provision a Windows 10 VM as the honeypot target
+
+**Configured Network Security**
+- Modified the Network Security Group to allow all inbound traffic, exposing the VM to real-world attack attempts
+
+**Disabled Windows Firewall**
+- Disabled the firewall after logging into the VM to allow unrestricted inbound traffic and maximize log generation
+
+---
+
+### Part 2 — Log Forwarding & KQL
+
+**Created Log Analytics Workspace**
+- Set up a Log Analytics Workspace and integrated it with Microsoft Sentinel for centralized log aggregation
+
+**Connected Security Events**
+- Configured the "Windows Security Events via AMA" connector to forward VM logs into Log Analytics
+
+**Queried Logs with KQL**
+- Wrote KQL queries to surface insights from security logs, focusing on failed login attempts and suspicious activity
+
+---
+
+### Part 3 — Log Enrichment with Geographic Data
+
+**Imported Geographic Data**
+- Imported a CSV file containing IP-to-location mappings as a Sentinel Watchlist to enrich raw logs with geographic context
+
+**Queried Enriched Logs**
+- Used KQL to correlate attacker IP addresses with geographic data, identifying the origin countries and regions of incoming attacks
+
+---
+
+### Part 4 — Attack Map Visualization
+
+**Built the Attack Map**
+- Created a Workbook in Microsoft Sentinel with a query element configured to display an attack map using a custom JSON layout
+
+**Visualized Attack Locations**
+- The finished attack map displays the geographic distribution of security events in real time, making threat patterns immediately visible
+
+---
+
+## 📐 Architecture Overview
+
+```
+Windows 10 VM (Honeypot)
+        │
+        │ Security Events (AMA Connector)
+        ▼
+Log Analytics Workspace
+        │
+        ├── KQL Queries
+        │
+        ├── Sentinel Watchlist (IP → Location CSV)
+        │
+        └── Microsoft Sentinel
+                │
+                └── Attack Map Workbook (JSON)
+```
+
+---
 
 
-
-
-## Steps
-
-### Part 1: Created the Honeypot (Azure Virtual Machine)
-
-Created Windows 10 Virtual Machine:
-The Azure portal was used to create a Windows 10 VM.
-
-Configured Network Security:
-The Network Security Group was modified to allow all inbound traffic, setting up the VM as a honeypot for simulated attacks.
-
-Disabled Windows Firewall:
-The firewall was disabled after logging into the VM, allowing unrestricted traffic.
-
-
-### Part 2: Log Forwarding and KQL
-Created Log Analytics Workspace:
-A Log Analytics Workspace was set up and integrated with Azure Sentinel for centralized log aggregation.
-
-Connected Security Events:
-The "Windows Security Events via AMA" connector was configured to forward logs to Log Analytics.
-
-Queried Logs:
-KQL was used to query security logs for insights into failed login events.
-
-### Part 3: Enriched Logs with Location Data
-Imported Geographic Data:
-A CSV file containing IP-to-location data was imported as a Sentinel Watchlist to enrich the logs with geographic information.
-
-Queried Enriched Logs:
-KQL was used to correlate IP addresses with geographic data, helping to identify the origin of attacks.
-
-### Part 4: Created an Attack Map
-Built Attack Map:
-A Workbook was created in Sentinel with a query element and configured to display an attack map using JSON.
-
-Visualized Attack Locations:
-The attack map was used to visualize the geographic distribution of security events.
 
