@@ -1,12 +1,12 @@
 # Azure SIEM & Threat Detection Lab 🔐☁️
 
-A hands-on Azure-based cybersecurity monitoring environment built with honeypot VMs, Microsoft Sentinel, and Log Analytics to centralize, analyze, and visualize real-world security events using KQL and geographic attack mapping.
+Hands-on Azure lab: a Windows 10 honeypot sends security events to Microsoft Sentinel and Log Analytics. KQL and an IP-location watchlist place failed login attempts on a world map.
 
 ---
 
 ## 📋 Objective
 
-Set up a cybersecurity monitoring and analysis environment on Azure by deploying a honeypot virtual machine to attract real attack traffic, collecting and centralizing logs through Log Analytics and Microsoft Sentinel, and enriching security event data with geographic location information to build an interactive attack map.
+Deploy a honeypot virtual machine, centralize its logs in Log Analytics and Microsoft Sentinel, and add geographic context so the origin of failed login attempts is visible on an attack map.
 
 ---
 
@@ -14,30 +14,26 @@ Set up a cybersecurity monitoring and analysis environment on Azure by deploying
 
 <img width="1372" height="643" alt="Attack Map" src="https://github.com/user-attachments/assets/7d70693f-732d-464f-9e41-ea09efe2c262" />
 
-
 ---
 
 ## 🛠️ Tools & Technologies
 
 | Tool | Usage |
 |---|---|
-| Microsoft Azure | Resource group, virtual network, and VM setup |
-| Microsoft Sentinel | SIEM log ingestion, analysis, and workbook visualization |
-| Log Analytics Workspace | Centralized log aggregation and querying |
-| KQL (Kusto Query Language) | Security log queries and IP geolocation correlation |
-| Azure Workbooks | Attack map visualization using JSON configuration |
-| Windows Security Events AMA | Log forwarding connector |
+| Microsoft Azure | Resource group, virtual network, and VM |
+| Microsoft Sentinel | Ingestion, analysis, and the attack-map workbook |
+| Log Analytics Workspace | Central log store and KQL |
+| KQL (Kusto Query Language) | Failed-login queries and IP geolocation joins |
+| Azure Workbooks | Attack map from a JSON layout |
+| Windows Security Events AMA | Forwards VM security events |
 
 ---
 
 ## 💡 Skills Demonstrated
 
-- Advanced understanding of SIEM concepts and practical application
-- Proficiency in analyzing and interpreting network logs
-- Experience writing KQL queries for threat detection and log enrichment
-- Enhanced knowledge of network protocols and security vulnerabilities
-- Geographic data enrichment and attack visualization
-- Critical thinking and problem-solving in a live threat environment
+- Hands-on experience with Microsoft Sentinel, Log Analytics, and KQL
+- Collecting Windows security events and reviewing failed login attempts
+- Enriching source IPs with a Sentinel watchlist and mapping them in an Azure Workbook
 
 ---
 
@@ -45,47 +41,25 @@ Set up a cybersecurity monitoring and analysis environment on Azure by deploying
 
 ### Part 1 — Honeypot Setup (Azure Virtual Machine)
 
-**Created a Windows 10 Virtual Machine**
-- Used the Azure portal to provision a Windows 10 VM as the honeypot target
-
-**Configured Network Security**
-- Modified the Network Security Group to allow all inbound traffic, exposing the VM to real-world attack attempts
-
-**Disabled Windows Firewall**
-- Disabled the firewall after logging into the VM to allow unrestricted inbound traffic and maximize log generation
-
----
+- Provisioned a Windows 10 VM in the Azure portal as the honeypot
+- Allowed all inbound traffic on the network security group
+- Disabled Windows Firewall on the VM so connection attempts were logged
 
 ### Part 2 — Log Forwarding & KQL
 
-**Created Log Analytics Workspace**
-- Set up a Log Analytics Workspace and integrated it with Microsoft Sentinel for centralized log aggregation
-
-**Connected Security Events**
-- Configured the "Windows Security Events via AMA" connector to forward VM logs into Log Analytics
-
-**Queried Logs with KQL**
-- Wrote KQL queries to surface insights from security logs, focusing on failed login attempts and suspicious activity
-
----
+- Created a Log Analytics workspace and connected Microsoft Sentinel
+- Enabled the Windows Security Events via AMA connector
+- Wrote KQL against those logs, focused on failed logins and other suspicious activity
 
 ### Part 3 — Log Enrichment with Geographic Data
 
-**Imported Geographic Data**
-- Imported a CSV file containing IP-to-location mappings as a Sentinel Watchlist to enrich raw logs with geographic context
-
-**Queried Enriched Logs**
-- Used KQL to correlate attacker IP addresses with geographic data, identifying the origin countries and regions of incoming attacks
-
----
+- Imported an IP-to-location CSV as a Sentinel watchlist
+- Joined source IPs to the watchlist in KQL to get country and region
 
 ### Part 4 — Attack Map Visualization
 
-**Built the Attack Map**
-- Created a Workbook in Microsoft Sentinel with a query element configured to display an attack map using a custom JSON layout
-
-**Visualized Attack Locations**
-- The finished attack map displays the geographic distribution of security events in real time, making threat patterns immediately visible
+- Built a Sentinel workbook with a map element and a custom JSON layout
+- The map shows where the collected security events originated
 
 ---
 
@@ -109,5 +83,8 @@ Log Analytics Workspace
 
 ---
 
+## What I'd add next
 
-
+- The KQL detection queries for failed logins and geographic enrichment
+- The workbook JSON for the attack map
+- Microsoft Sentinel alert rules based on those queries
